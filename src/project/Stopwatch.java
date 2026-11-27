@@ -18,18 +18,22 @@ public class Stopwatch {
         return false;
     }
 
-    public void stop() {
+    public boolean stop() {
         if (isRunning) {
-            stockedTime = System.nanoTime() - startTime;
+            stockedTime += System.nanoTime() - startTime;
             isRunning = false;
+            return true;
         }
+        return false;
     }
 
-    public void restart() {
+    public boolean restart() {
         if (!isRunning && stockedTime > 0) {
             startTime = System.nanoTime();
             isRunning = true;
+            return true;
         }
+        return false;
     }
 
     public void reset() {

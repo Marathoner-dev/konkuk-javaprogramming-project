@@ -1,10 +1,7 @@
 package project;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
-import java.util.Set;
-import java.util.LinkedHashSet;
+
+import java.util.*;
 
 public class Menu {
     private Set<Subject> subjects = new LinkedHashSet<>();
@@ -12,6 +9,20 @@ public class Menu {
 
     public Set<Subject> getSubjects() {
         return subjects;
+    }
+
+    private int inputNumber() {
+        while (true) {
+            try {
+                int num = scan.nextInt();
+                scan.nextLine();
+                return num;
+            } catch (InputMismatchException e) {
+                System.out.println("숫자만 입력해주세요.");
+                System.out.print(">> ");
+                scan.nextLine();
+            }
+        }
     }
 
     public void startMenu(){
@@ -24,10 +35,7 @@ public class Menu {
             System.out.println("5. 오답노트");
             System.out.println("0. 종료");
             System.out.print("선택 >> ");
-
-            int choice = scan.nextInt();
-            scan.nextLine();
-
+            int choice = inputNumber();
             switch(choice){
                 case 1 -> examMenu();
 
@@ -56,13 +64,14 @@ public class Menu {
             System.out.println("3. 진척도 조회");
             System.out.println("0. 뒤로 가기");
             System.out.print("선택 >> ");
-            int choice = scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice){
                 case 1 -> manageTodo();
                 case 2 -> checkTodo();
                 case 3 -> progressShow();
-                case 0 -> {return;}
+                case 0 -> {
+                    return;
+                }
             }
         }
     }
@@ -76,8 +85,7 @@ public class Menu {
             System.out.println("3. 할 일 수정");
             System.out.println("0. 뒤로 가기");
             System.out.print("선택 >> ");
-            int choice = scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice){
                 case 1 -> addTodo();
                 case 2 -> deleteTodo();
@@ -91,8 +99,7 @@ public class Menu {
         showSubjects();
         if (subjects.isEmpty()) return;
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -116,8 +123,7 @@ public class Menu {
         showSubjects();
         if (subjects.isEmpty()) return;
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -128,9 +134,8 @@ public class Menu {
         for(int i =0;i<todos.toArray().length;i++){
             System.out.println((i+1)+". "+todos.get(i).getTodoName());
         }
-        System.out.println("삭제할 번호 >>");
-        num=scan.nextInt();
-        scan.nextLine();
+        System.out.print("삭제할 번호 >>");
+        num = inputNumber();
         if (num < 1 || num > todos.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -143,37 +148,42 @@ public class Menu {
         showSubjects();
         if (subjects.isEmpty()) return;
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
         }
         Subject subject = getSubjectByIndex(num - 1);
         List<Todo> todos=subject.getTodos();
-        for (int i = 0; i < todos.toArray().length; i++) {
+        if (todos.isEmpty()) {
+            System.out.println("수정할 할 일이 없습니다.");
+            return;
+        }
+        for (int i = 0; i < todos.size(); i++) {
             System.out.println((i + 1) + ". " + todos.get(i).getTodoName());
         }
         System.out.print("할일 번호 >> ");
-        Todo todo =todos.get(scan.nextInt()-1);
-        scan.nextLine();
+        int todoNum = inputNumber();
+        if (todoNum < 1 || todoNum > todos.size()) {
+            System.out.println("잘못된 번호입니다.");
+            return;
+        }
+        Todo todo = todos.get(todoNum - 1);
         while(true){
             System.out.println("1. 할일 이름변경");
             System.out.println("2. 마감 기한 변경");
             System.out.println("3. 완료 상태 변경");
             System.out.println("0. 종료");
             System.out.print("번호 입력 >> ");
-            int choice=scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice) {
                 case 1 -> {
-                    System.out.println("변경할 이름 >> ");
-                    todo.setTodoName(scan.next());
-                    scan.nextLine();
+                    System.out.print("변경할 이름 >> ");
+                    todo.setTodoName(scan.nextLine());
                     System.out.println("변경 완료");
                 }
                 case 2 -> {
-                    System.out.println("변경할 마감 기한(8자리 숫자로 입력 ex)20261120)>>");
+                    System.out.print("변경할 마감 기한(8자리 숫자로 입력 ex)20261120)>>");
                     String str = scan.next();
                     scan.nextLine();
                     if (str.length() != 8) {
@@ -206,8 +216,7 @@ public class Menu {
             System.out.println("3. 전체 할 일 조회");
             System.out.println("0. 뒤로 가기");
             System.out.print("선택 >> ");
-            int choice = scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice){
                 case 1 -> checkTodoByDay();
                 case 2 -> checkTodoBySub();
@@ -220,72 +229,91 @@ public class Menu {
     private void checkTodoByDay() {
         System.out.print("오늘의 날짜를 8자리 숫자로 입력해주세요.(ex : 20260101) >> ");
         String today = scan.nextLine();
-        for(Subject sub : this.getSubjects()){
-            for(Todo todo : sub.getTodos()){
-                if(todo.getDeadLine().equals(today)){
+        boolean found = false;
+        for (Subject sub : this.getSubjects()) {
+            for (Todo todo : sub.getTodos()) {
+                if (todo.getDeadLine().equals(today)) {
                     System.out.println("과목 : " + sub.getName() + ", 내용 : " + todo.getTodoName() + ", 완료 여부 : " + todo.getState());
+                    found = true;
                 }
             }
+        }
+        if (!found) {
+            System.out.println("해당 날짜에 등록된 할 일이 없습니다.");
         }
         System.out.println("=============================");
     }
 
+
     private void checkTodoBySub() {
-        System.out.print("조회할 과목을 입력해주세요. >>");
-        String checkSub = scan.nextLine();
-        boolean ch = false;
-        for(Subject sub : this.getSubjects()){
-            if (sub.getName().equals(checkSub)){
-                ch = true;
-                for(Todo todo : sub.getTodos()){
-                    System.out.println("종료일 : " + todo.getDeadLine() + ", 내용 : " + todo.getTodoName() + ", 완료 여부 :" + todo.getState());
-                }
-            }
+        showSubjects();
+        if (subjects.isEmpty()) {
+            return;
         }
-        if (!ch){
-            System.out.println("해당 과목이 없습니다.");
+        System.out.print("조회할 과목 번호 >> ");
+        int num = inputNumber();
+        if (num < 1 || num > subjects.size()) {
+            System.out.println("잘못된 번호입니다.");
+            return;
+        }
+        Subject sub = getSubjectByIndex(num - 1);
+        if (sub.getTodos().isEmpty()) {
+            System.out.println("해당 과목에 등록된 할 일이 없습니다.");
+        } else {
+            for (Todo todo : sub.getTodos()) {
+                System.out.println("마감일 : " + todo.getDeadLine() + ", 내용 : " + todo.getTodoName() + ", 완료 여부 : " + todo.getState());
+            }
         }
         System.out.println("=============================");
     }
 
     private void checkAllTodo() {
-        for(Subject sub : this.getSubjects()){
-            for(Todo todo : sub.getTodos()){
+        boolean found = false;
+        for (Subject sub : this.getSubjects()) {
+            for (Todo todo : sub.getTodos()) {
                 System.out.println("과목 : " + sub.getName() + ", 내용 : " + todo.getTodoName() + ", 완료 여부 : " + todo.getState());
+                found = true;
             }
         }
+        if (!found) {System.out.println("등록된 할 일이 없습니다.");}
         System.out.println("=============================");
     }
 
     public void progressShow(){
-        showSubjects();
         System.out.println("1.과목별 진척도");
         System.out.println("2.날 진척도");
-        int choice=scan.nextInt();
+        System.out.print("선택 >> ");
+        int choice = inputNumber();
         switch (choice){
             case 1->{
-                System.out.println("과목 선택>> ");
-                int num=scan.nextInt();
+                showSubjects();
+                System.out.print("과목 선택>> ");
+                int num = inputNumber();
                 if (num < 1 || num > subjects.size()) {
                     System.out.println("잘못된 번호입니다.");
                     return;
                 }
-                Subject sub = getSubjectByIndex(num - 1); // 수정됨
+                Subject sub = getSubjectByIndex(num - 1);
                 int done=0;
                 for(int i=0;i<sub.getTodos().size();i++){
                     if(sub.getTodos().get(i).getState()==true){done++;}
                 }
-                double progress=(double)done/sub.getTodos().size()*100;
-                System.out.println(sub.getName()+"의 진척도 : "+(int)progress+"%");
+                if (sub.getTodos().isEmpty()) {
+                    System.out.println("해당 과목에 등록된 할 일이 없습니다.");
+                    return;
+                }
+                double progress = (double) done / sub.getTodos().size() * 100;
+                System.out.println(sub.getName() + "의 진척도 : " + (int) progress + "%");
             }
             case 2->{
+                System.out.print("날짜를 입력하세요(8자리)>>");
                 String str= scan.next();
                 scan.nextLine();
                 if(str.length()!=8){
                     System.out.println("기간은 8자리로 작성하시오! ex)20261120");return;
                 }
                 int all=0;int done=0;
-                for (Subject sub : subjects) { // for-each로 수정됨
+                for (Subject sub : subjects) {
                     for (Todo todo : sub.getTodos()) {
                         if (todo.getDeadLine().equals(str)) {
                             all++;
@@ -295,8 +323,12 @@ public class Menu {
                         }
                     }
                 }
-                double progress =(double)done/all*100;
-                System.out.println(str+"의 진척도>> "+(int)progress+"%");
+                if (all == 0) {
+                    System.out.println("해당 날짜에 등록된 할 일이 없습니다.");
+                    return;
+                }
+                double progress = (double) done / all * 100;
+                System.out.println(str + "의 진척도>> " + (int) progress + "%");
             }
             default -> {System.out.println("올바르게 입력하시오");}
         }
@@ -310,8 +342,7 @@ public class Menu {
             System.out.println("3.시험 조회");
             System.out.println("0.뒤로 가기");
             System.out.print("선택 >> ");
-            int choice = scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice) {
                 case 1 -> {addExam();}
                 case 2 -> {deleteExam();}
@@ -326,8 +357,7 @@ public class Menu {
         showSubjects();
         if (subjects.isEmpty()) return;
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();;
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -351,8 +381,7 @@ public class Menu {
         showSubjects();
         if (subjects.isEmpty()) return;
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();;
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -363,9 +392,8 @@ public class Menu {
         for(int i =0;i<exams.toArray().length;i++){
             System.out.println((i+1)+". "+exams.get(i).getExamName());
         }
-        System.out.println("삭제할 번호 >>");
-        num=scan.nextInt();
-        scan.nextLine();
+        System.out.print("삭제할 번호 >>");
+        num = inputNumber();
         if (num < 1 || num > exams.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -376,10 +404,15 @@ public class Menu {
 
 
     private void showExams() {
+        boolean found = false;
         for(Subject sub : this.getSubjects()){
             for(Exam exam : sub.getExams()){
                 System.out.println("과목 : " + sub.getName() + ", 시험 : " + exam.getExamName() + ", 시험일 : " + exam.getTheDay());
+                found = true;
             }
+        }
+        if(!found){
+            System.out.println("등록된 시험이 없습니다.");
         }
         System.out.println("=============================");
     }
@@ -392,8 +425,7 @@ public class Menu {
             System.out.println("3.과목 조회");
             System.out.println("0.뒤로 가기");
             System.out.print("선택 >> ");
-            int choice = scan.nextInt();
-            scan.nextLine();
+            int choice = inputNumber();
             switch (choice) {
                 case 1 -> {addSubject();}
                 case 2 -> {deleteSubject();}
@@ -421,8 +453,7 @@ public class Menu {
             return;
         }
         System.out.print("삭제할 과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
+        int num = inputNumber();
         if (num <= 0 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
@@ -456,41 +487,39 @@ public class Menu {
             System.out.println("5. 경과 시간 확인");
             System.out.println("0. 메인 메뉴로 돌아가기");
             System.out.print("선택 >> ");
-
-            int choice = scan.nextInt();
-            scan.nextLine();
-
+            int choice = inputNumber();
             switch (choice) {
                 case 1:
                     if (stopwatch.start()) {
                         System.out.println("스탑워치를 시작했습니다.");
                     } else {
-                        System.out.println("이미 시작되었습니다.");
+                        System.out.println("이미 실행중입니다.");
                     }
                     break;
                 case 2:
-                    stopwatch.stop();
-                    System.out.println("스탑워치를 정지했습니다.");
+                    if (stopwatch.stop()) {
+                        System.out.println("스탑워치를 정지했습니다.");
+                    } else {
+                        System.out.println("스탑워치가 이미 정지되어 있습니다.");
+                    }
                     break;
-
                 case 3:
-                    stopwatch.restart();
-                    System.out.println("스탑워치를 재시작했습니다.");
+                    if (stopwatch.restart()) {
+                        System.out.println("스탑워치를 재시작했습니다.");
+                    } else {
+                        System.out.println("재시작할 수 없습니다. 스탑워치가 정지되어 있고 측정 시간이 있어야 합니다.");
+                    }
                     break;
-
                 case 4:
                     stopwatch.reset();
                     System.out.println("스탑워치를 초기화했습니다.");
                     break;
-
                 case 5:
                     System.out.println("경과 시간: "
                             + stopwatch.getFormattedTime());
                     break;
-
                 case 0:
                     return;
-
                 default:
                     System.out.println("잘못된 번호입니다.");
             }
@@ -505,10 +534,7 @@ public class Menu {
             System.out.println("3. 오답 삭제");
             System.out.println("0. 메인 메뉴로 돌아가기");
             System.out.print("선택 >> ");
-
-            int choice = scan.nextInt();
-            scan.nextLine();
-
+            int choice = inputNumber();
             switch (choice) {
                 case 1 -> addWrongAnswer();
                 case 2 -> showWrongAnswers();
@@ -521,64 +547,45 @@ public class Menu {
 
     private Subject selectSubject() {
         showSubjects();
-
         if (subjects.isEmpty()) {
             return null;
         }
-
         System.out.print("과목 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
-
+        int num = inputNumber();
         if (num < 1 || num > subjects.size()) {
             System.out.println("잘못된 번호입니다.");
             return null;
         }
-
         return getSubjectByIndex(num - 1);
     }
 
     private void addWrongAnswer() {
         Subject subject = selectSubject();
-
         if (subject == null) return;
-
         System.out.print("문제 내용 >> ");
         String question = scan.nextLine();
-
         System.out.print("내 답 >> ");
         String myAnswer = scan.nextLine();
-
         System.out.print("정답 >> ");
         String correctAnswer = scan.nextLine();
-
         System.out.print("해설 >> ");
         String explanation = scan.nextLine();
-
         WrongAnswerNote note = new WrongAnswerNote(question, myAnswer, correctAnswer, explanation);
-
         subject.addWrongAnswer(note);
-
         System.out.println("오답이 추가되었습니다.");
     }
 
     private void showWrongAnswers() {
         Subject subject = selectSubject();
-
         if (subject == null) return;
-
         List<WrongAnswerNote> notes = subject.getWrongAnswers();
-
         if (notes.isEmpty()) {
             System.out.println("등록된 오답이 없습니다.");
             return;
         }
-
         System.out.println("\n===== " + subject.getName() + " 오답 목록 =====");
-
         for (int i = 0; i < notes.size(); i++) {
             WrongAnswerNote note = notes.get(i);
-
             System.out.println("\n[" + (i + 1) + "번 오답]");
             System.out.println("문제 : " + note.getQuestion());
             System.out.println("내 답 : " + note.getMyAnswer());
@@ -589,31 +596,22 @@ public class Menu {
 
     private void deleteWrongAnswer() {
         Subject subject = selectSubject();
-
         if (subject == null) return;
-
         List<WrongAnswerNote> notes = subject.getWrongAnswers();
-
         if (notes.isEmpty()) {
             System.out.println("삭제할 오답이 없습니다.");
             return;
         }
-
         for (int i = 0; i < notes.size(); i++) {
             System.out.println((i + 1) + ". " + notes.get(i).getQuestion());
         }
-
         System.out.print("삭제할 오답 번호 >> ");
-        int num = scan.nextInt();
-        scan.nextLine();
-
+        int num = inputNumber();
         if (num < 1 || num > notes.size()) {
             System.out.println("잘못된 번호입니다.");
             return;
         }
-
         subject.removeWrongAnswer(num - 1);
-
         System.out.println("오답이 삭제되었습니다.");
     }
 

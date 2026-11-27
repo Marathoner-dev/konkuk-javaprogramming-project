@@ -2,7 +2,7 @@ package project;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects; // 추가
+import java.util.Objects;
 
 public class Subject {
     private String name;
@@ -38,7 +38,7 @@ public class Subject {
         wrongAnswers.remove(index);
     }
 
-    // 아래 두 메서드 추가 (과목명 중복 방지용)
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
