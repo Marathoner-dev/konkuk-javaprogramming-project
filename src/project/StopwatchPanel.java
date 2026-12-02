@@ -12,20 +12,12 @@ public class StopwatchPanel extends JPanel {
     private JButton btnStop;
     private JButton btnRestart;
     private JButton btnReset;
-    private JButton btnBack;
 
-    // 뒤로 가기 동작을 MainFrame에서 받아오기 위해 Runnable을 파라미터로 받음
-    public StopwatchPanel(Runnable onBack) {
+
+    public StopwatchPanel() {
         this.stopwatch = new Stopwatch();
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
-        // 1. 상단: 뒤로 가기 버튼
-        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        btnBack = new JButton("← 메인 메뉴로");
-        btnBack.addActionListener(e -> onBack.run()); // 클릭 시 메인 메뉴로 전환
-        topPanel.add(btnBack);
-        add(topPanel, BorderLayout.NORTH);
 
         // 2. 중앙: 실시간 시간 표시 라벨
         timeLabel = new JLabel("00:00:00", SwingConstants.CENTER);
