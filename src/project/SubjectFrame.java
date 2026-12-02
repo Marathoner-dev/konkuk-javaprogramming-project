@@ -15,7 +15,7 @@ public class SubjectFrame extends JFrame {
         Container contentPane = getContentPane();
         contentPane.setLayout(new GridLayout(0, 1));
 
-        // 과목 조회
+
         for (Subject sub : subjects) {
             JButton button = new JButton(sub.getName());
             contentPane.add(button);
@@ -29,7 +29,7 @@ public class SubjectFrame extends JFrame {
             });
         }
 
-        // 과목 추가
+
         JButton addBtn = new JButton("과목 추가");
         contentPane.add(addBtn);
 
@@ -49,7 +49,6 @@ public class SubjectFrame extends JFrame {
             }
         });
 
-        // 과목 삭제
         JButton deleteBtn = new JButton("과목 삭제");
         contentPane.add(deleteBtn);
 
@@ -73,7 +72,7 @@ public class SubjectFrame extends JFrame {
             JOptionPane.showMessageDialog(this, "존재하지 않는 과목입니다.");
         });
 
-        // 뒤로 가기
+
         JButton backBtn = new JButton("뒤로 가기");
         contentPane.add(backBtn);
 
