@@ -60,6 +60,12 @@ public class MainFrame extends JFrame {
             }
         });
         JButton btn3 = new JButton("과목");
+        btn3.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new SubjectFrame(getSubjects());
+            }
+        });
         JButton btn4 = new JButton("스톱워치");
         btn4.addActionListener(new ActionListener() {
             @Override
