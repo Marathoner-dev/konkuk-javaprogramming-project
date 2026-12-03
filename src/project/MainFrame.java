@@ -15,6 +15,7 @@ public class MainFrame extends JFrame {
 
     private Set<Subject> subjects = new LinkedHashSet<>();
     private FileIO fileIO = new FileIO(this.getSubjects());
+    private WrongAnswerNotePanel wrongAnswerNotePanel;
 
     public Set<Subject> getSubjects() {
         return subjects;
@@ -36,10 +37,12 @@ public class MainFrame extends JFrame {
         StopwatchPanel stopwatchPanel = new StopwatchPanel();
         TodoPanel todoPanel = new TodoPanel(this.getSubjects());
         ExamPanel examPanel = new ExamPanel(this.getSubjects());
+        wrongAnswerNotePanel = new WrongAnswerNotePanel(this.getSubjects());
         this.cardpanel.add(new JPanel(), "빈 패널");
         this.cardpanel.add(todoPanel, "할 일");
         this.cardpanel.add(stopwatchPanel, "스탑워치");
         this.cardpanel.add(examPanel,"시험 관리");
+        this.cardpanel.add(wrongAnswerNotePanel, "오답 노트");
         //여기에 만든패널 추가
 
     }
@@ -74,6 +77,13 @@ public class MainFrame extends JFrame {
             }
         });
         JButton btn5 = new JButton("오답 노트");
+        btn5.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                wrongAnswerNotePanel.refresh();
+                cardLayout.show(cardpanel, "오답 노트");
+            }
+        });
         JButton btn6 = new JButton("저장 및 종료");
         btn6.addActionListener(new ActionListener() {
             @Override
