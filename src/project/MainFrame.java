@@ -5,7 +5,6 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.LinkedHashSet;
-import java.util.Scanner;
 import java.util.Set;
 
 public class MainFrame extends JFrame {
@@ -36,24 +35,32 @@ public class MainFrame extends JFrame {
     private void initPanel() {
         StopwatchPanel stopwatchPanel = new StopwatchPanel();
         TodoPanel todoPanel = new TodoPanel(this.getSubjects());
+        ExamPanel examPanel = new ExamPanel(this.getSubjects());
         this.cardpanel.add(new JPanel(), "빈 패널");
         this.cardpanel.add(todoPanel, "할 일");
         this.cardpanel.add(stopwatchPanel, "스탑워치");
+        this.cardpanel.add(examPanel,"시험 관리");
         //여기에 만든패널 추가
 
     }
 
     private void initLayout() {
         JButton btn1 = new JButton("시험");
+        btn1.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                cardLayout.show(cardpanel,"시험 관리");
+            }
+        });
         JButton btn2 = new JButton("할 일");
-        JButton btn3 = new JButton("과목");
-        JButton btn4 = new JButton("스톱워치");
         btn2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 cardLayout.show(cardpanel, "할 일");
             }
         });
+        JButton btn3 = new JButton("과목");
+        JButton btn4 = new JButton("스톱워치");
         btn4.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
