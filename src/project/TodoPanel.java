@@ -28,7 +28,6 @@ public class TodoPanel extends JPanel {
         setLayout(new BorderLayout());
 
         ButtonGroup group = new ButtonGroup();
-        JLabel label1 = new JLabel("검색 기준 :");
         JRadioButton subBtn = new JRadioButton("과목", true);
         JRadioButton dateBtn = new JRadioButton("날짜");
         searchField = new JTextField(10);
@@ -37,6 +36,13 @@ public class TodoPanel extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 searchTodo();
+            }
+        });
+        JButton progressBtn = new JButton("진척도 확인");
+        progressBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                new ProgressFrame(subjects);
             }
         });
 
@@ -56,11 +62,12 @@ public class TodoPanel extends JPanel {
             }
         });
 
-        searchpanel.add(label1);
+        searchpanel.add(new JLabel("검색 기준 :"));
         searchpanel.add(subBtn);
         searchpanel.add(dateBtn);
         searchpanel.add(searchField);
         searchpanel.add(searchBtn);
+        searchpanel.add(progressBtn);
 
         JButton addBtn = new JButton("추가");
         addBtn.addActionListener(new ActionListener() {
