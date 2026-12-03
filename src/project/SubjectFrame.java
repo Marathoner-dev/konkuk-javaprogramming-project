@@ -84,14 +84,4 @@ public class SubjectFrame extends JFrame {
         setLocationRelativeTo(null);
         setVisible(true);
     }
-
-        public static void main() {
-            Menu menu = new Menu();
-
-            menu.getSubjects().add(new Subject("자바 프로그래밍"));
-            menu.getSubjects().add(new Subject("선형대수학"));
-            menu.getSubjects().add(new Subject("이산수학"));
-
-            new SubjectFrame(menu.getSubjects());
-        }
-    }
+}

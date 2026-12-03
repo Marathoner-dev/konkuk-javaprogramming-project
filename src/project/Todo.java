@@ -3,7 +3,7 @@ package project;
 public class Todo {
     private String deadLine;
     private String todoName;
-    private Boolean state;
+    private Boolean state = false;
 
     public Todo(String deadLine, String todoName) {
         this.deadLine = deadLine;
