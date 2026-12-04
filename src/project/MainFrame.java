@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -12,6 +14,9 @@ public class MainFrame extends JFrame {
     JPanel btnpanel = new JPanel();
     CardLayout cardLayout = new CardLayout();
     JPanel cardpanel = new JPanel(cardLayout);
+    StopwatchPanel stopwatchPanel;
+    TodoPanel todoPanel;
+    ExamPanel examPanel;
 
     private Set<Subject> subjects = new LinkedHashSet<>();
     private FileIO fileIO = new FileIO(this.getSubjects());
@@ -24,7 +29,16 @@ public class MainFrame extends JFrame {
     public MainFrame(String title) {
         super(title);
         this.setSize(600,500);
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                fileIO.save();
+                dispose();
+                System.exit(0);
+            }
+        });
+
         this.setLocationRelativeTo(null);
         fileIO.load();
         initLayout();
@@ -34,11 +48,17 @@ public class MainFrame extends JFrame {
 
 
     private void initPanel() {
-        StopwatchPanel stopwatchPanel = new StopwatchPanel();
-        TodoPanel todoPanel = new TodoPanel(this.getSubjects());
-        ExamPanel examPanel = new ExamPanel(this.getSubjects());
+        JPanel startPanel = new JPanel(new BorderLayout());
+        JLabel startLabel = new JLabel("그린조아 스터디 플래너");
+        startLabel.setFont(new Font("맑은 고딕", Font.BOLD, 40));
+        startLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        startLabel.setVerticalAlignment(SwingConstants.CENTER);
+        startPanel.add(startLabel, "Center");
+        stopwatchPanel = new StopwatchPanel();
+        todoPanel = new TodoPanel(this.getSubjects());
+        examPanel = new ExamPanel(this.getSubjects());
         wrongAnswerNotePanel = new WrongAnswerNotePanel(this.getSubjects());
-        this.cardpanel.add(new JPanel(), "빈 패널");
+        this.cardpanel.add(startPanel, "시작 패널");
         this.cardpanel.add(todoPanel, "할 일");
         this.cardpanel.add(stopwatchPanel, "스탑워치");
         this.cardpanel.add(examPanel,"시험 관리");
@@ -52,6 +72,7 @@ public class MainFrame extends JFrame {
         btn1.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                examPanel.refresh();
                 cardLayout.show(cardpanel,"시험 관리");
             }
         });
@@ -59,6 +80,7 @@ public class MainFrame extends JFrame {
         btn2.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                todoPanel.initTable();
                 cardLayout.show(cardpanel, "할 일");
             }
         });

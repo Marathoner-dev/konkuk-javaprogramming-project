@@ -110,7 +110,7 @@ public class TodoPanel extends JPanel {
 
 
     }
-    private void initTable(){
+    public void initTable(){
         subjectComboBox.removeAllItems();
         for (Subject i : subjects) {
             subjectComboBox.addItem(i.getName());
